@@ -29,7 +29,7 @@ plugins/<lang>/                      python go vue react swift
   skills/scaffold/                   init + templates/ + ci.md (toolchain recipe per provider)
 .claude/skills/new-plugin/           maintainer meta-skill (not published)
 plugins/*/evals/                     claude plugin eval suites (results/ gitignored)
-tests/                               lint.py, budget.py (stdlib python); templates/<lang>/ scaffold smoke tests
+tests/                               lint.py, budget.py, eval_summary.py (stdlib python); templates/<lang>/ scaffold smoke tests
 .github/workflows/                   ci.yml (lint, budget, templates per lang), evals.yml (manual; ANTHROPIC_API_KEY)
 docs/                                public GitHub Pages site (master:/docs; see docs/CLAUDE.md)
 ```
@@ -41,7 +41,8 @@ docs/                                public GitHub Pages site (master:/docs; see
 | `make check` | lint (validate, structure, site path leaks, eval suites load + cover triggering) + always-on token budget — done gate, free |
 | `make test-templates` | scaffold each language in a temp dir and run its `make check` (network; `ONLY=<lang>`, `DOCKER_BUILD=1`) |
 | `make eval-quick` | plugin evals: 1 run, with-plugin arm (cheap; `ONLY=<plugin>`) |
-| `make eval` | plugin evals: 3 runs, with/without-plugin Δ, threshold 0.8 (paid; pinned `EVAL_MODEL`) |
+| `make eval` | plugin evals: 3 runs, with/without-plugin Δ, threshold 0.8 (paid; pinned `EVAL_MODEL`); then `eval-summary` |
+| `make eval-summary` | fold newest full results into `docs/evals.json` + the site table — commit both |
 | `/new-plugin` | add a language plugin |
 | `open docs/index.html` | preview site |
 

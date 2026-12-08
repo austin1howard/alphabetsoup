@@ -83,7 +83,7 @@ compose.yaml
 | Templates | `make test-templates` — scaffold each language for real and run its `make check` | free, network |
 | Evals | `make eval` — [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals.md): each skill fires when it should, stays quiet when it shouldn't, and changes the output (with vs. without plugin) | paid |
 
-CI runs the first two on every push; evals run on manual dispatch.
+CI runs the first two on every push; evals run on manual dispatch. Latest eval scores per case are in `docs/evals.json` and on the site; `make eval` refreshes both.
 
 ## Add a language
 

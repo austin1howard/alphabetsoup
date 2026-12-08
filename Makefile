@@ -6,7 +6,7 @@ EVAL_THRESHOLD ?= 0.8
 EVAL_MAX_COST ?= 10
 EVAL_MODEL ?= claude-sonnet-5-5
 EVAL_JOBS ?= 4
-.PHONY: help lint budget check test-templates eval eval-quick clean
+.PHONY: help lint budget check test-templates eval eval-quick eval-summary clean
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_ -]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  %-16s %s\n",$$1,$$2}'
@@ -23,8 +23,12 @@ test-templates: ## Scaffold each language in a temp dir and run its make check (
 	@for l in $(or $(ONLY),$(LANGS)); do bash tests/templates/run.sh $$l || exit 1; done
 
 eval: ## Plugin evals: with/without-plugin arms, 3 runs (paid; ONLY=<plugin>, EVAL_MAX_COST per plugin)
-	@for p in $(or $(ONLY),$(PLUGINS)); do \
-	  claude plugin eval ./plugins/$$p $(EVAL_FLAGS) --threshold $(EVAL_THRESHOLD) --max-cost-usd $(EVAL_MAX_COST) || exit 1; done
+	@rc=0; for p in $(or $(ONLY),$(PLUGINS)); do \
+	  claude plugin eval ./plugins/$$p $(EVAL_FLAGS) --threshold $(EVAL_THRESHOLD) --max-cost-usd $(EVAL_MAX_COST) || rc=1; done; \
+	  python3 tests/eval_summary.py; exit $$rc
+
+eval-summary: ## Fold latest full eval results into docs/evals.json + the site table (free)
+	python3 tests/eval_summary.py
 
 eval-quick: ## Plugin evals: with-plugin arm, 1 run (cheap iteration)
 	@for p in $(or $(ONLY),$(PLUGINS)); do \
