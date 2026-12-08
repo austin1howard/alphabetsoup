@@ -3,424 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>alphabetsoup — opinionated skills for Claude Code</title>
-<meta name="description" content="A Claude Code plugin marketplace of opinionated skills: per-language conventions, consistent repo structure, specs, Makefile-first commands, Docker and CI starting points, paired code walkthroughs.">
+<title>alphabetsoup</title>
+<meta name="description" content="Austin Howard's opinions on how software should be built, written down as skills for Claude Code.">
 <meta property="og:title" content="alphabetsoup">
-<meta property="og:description" content="Same conventions, same structure, every repo. Opinionated skills for Claude Code.">
+<meta property="og:description" content="My opinions on how software should be built, written down as skills for Claude Code.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317161C'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23EDE8E0' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2324479A'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F7F8F5'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='%23E7B456'/%3E%3Ctext x='16' y='20.5' font-family='Arial Rounded MT Bold,Arial,sans-serif' font-size='12' font-weight='700' fill='%23FBEBC0' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sniglet:wght@400;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#17161C;
-    --ink-2:#1E1D25;
-    --panel:#211F29;
-    --line:rgba(237,232,224,.10);
-    --line-strong:rgba(237,232,224,.18);
-    --bone:#EDE8E0;
-    --muted:#9C97A6;
-    --faint:#6E6979;
-    --accent:#8E8BFF;  /* selection + focus ring only */
-    /* language hues, drawn from each language's own identity */
-    --go:#2FC4E0;
-    --python:#FFCE47;
-    --react:#61DAFB;
-    --vue:#4ED69A;
-    --swift:#F05138;
-    --maxw:1080px;
+    --enamel:#F2F4F1;   /* page: white enamelware */
+    --rim:#24479A;      /* cobalt rim; links */
+    --ink:#1B2A44;      /* text */
+    --soft:#56627A;     /* secondary text, resting rows */
+    --hair:#D6DBD8;     /* rules */
+    --broth:#E7B456;
+    --pasta:#FBEBC0;
+    --crust:#C79A48;    /* pasta edge / thickness */
+    --code-bg:#E4E8E5;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--ink);color:var(--bone);
-    font-family:"Hanken Grotesk",system-ui,sans-serif;
-    font-size:17px;line-height:1.6;font-weight:400;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow-x:hidden;
+  body{margin:0;background:var(--enamel);color:var(--ink);
+    font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--rim);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  ::selection{background:var(--broth);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--rim);outline-offset:3px;border-radius:3px}
+  code,pre,.chip{font-family:"Spline Sans Mono",ui-monospace,monospace}
+
+  .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);
+    gap:clamp(32px,5vw,80px);max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+
+  /* ---- the bowl ---- */
+  .table{position:sticky;top:0;height:100vh;display:grid;place-items:center;container-type:inline-size}
+  .bowl{--d:min(92cqi,80vh,540px);width:var(--d);height:var(--d);border-radius:50%;
+    background:var(--rim);padding:calc(var(--d)*.035);position:relative;
+    box-shadow:0 22px 40px -18px rgba(27,42,68,.45),0 2px 0 rgba(27,42,68,.25)}
+  .enamel{width:100%;height:100%;border-radius:50%;background:#F7F8F5;
+    padding:calc(var(--d)*.06);position:relative;
+    box-shadow:inset 0 3px 8px rgba(27,42,68,.18)}
+  .speck{position:absolute;border-radius:50%;background:#2B3550;opacity:.45}
+  .broth{width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 42% 38%,#F4CF82 0,var(--broth) 55%,#D69A3C 100%);
+    box-shadow:inset 0 6px 14px rgba(120,70,10,.35)}
+  .broth::after{content:"";position:absolute;left:18%;top:12%;width:34%;height:14%;
+    border-radius:50%;background:rgba(255,255,255,.22);transform:rotate(-24deg);
+    filter:blur(6px);pointer-events:none}
+  .l{position:absolute;left:50%;top:50%;font-family:Sniglet,sans-serif;font-weight:800;
+    line-height:1;width:1em;height:1em;margin:-.5em 0 0 -.5em;text-align:center;
+    color:#F1D48E;text-shadow:0 1px 0 #D3A450;opacity:.85;
+    transition:color .5s,text-shadow .5s,opacity .5s;will-change:transform;user-select:none}
+  .l.up{color:var(--pasta);opacity:1;
+    text-shadow:0 1px 0 #E2BD6E,0 2px 0 var(--crust),0 5px 7px rgba(90,50,0,.35)}
+
+  /* ---- text column ---- */
+  main{padding:14vh 0 0}
+  h1{font-family:Sniglet,sans-serif;font-weight:800;font-size:clamp(44px,6vw,64px);
+    line-height:1;letter-spacing:-.01em;margin:0 0 28px}
+  h2{font-size:26px;line-height:1.25;margin:0 0 14px}
+  p{margin:0 0 16px;max-width:62ch}
+  section{padding:72px 0 0}
+  .links{display:flex;gap:24px;margin-top:24px}
+
+  .plugs{margin:28px 0 0;padding:0;list-style:none}
+  .plug{padding:20px 0;border-top:1px solid var(--hair);color:var(--soft);transition:color .3s}
+  .plug:last-child{border-bottom:1px solid var(--hair)}
+  .plug.on{color:var(--ink)}
+  .plug b{display:block;font-family:Sniglet,sans-serif;font-weight:800;font-size:26px;
+    line-height:1.1;color:var(--ink);margin-bottom:6px}
+  .plug p{margin:0}
+  .plug .what{font-style:italic;margin-bottom:4px}
+
+  .chip{display:inline-block;font-size:15px;background:var(--code-bg);border-radius:4px;
+    padding:1px 7px;color:var(--ink)}
+  dl{margin:24px 0 0}
+  dt{margin-top:22px}
+  dd{margin:6px 0 0;max-width:62ch}
+
+  #install ol{padding-left:1.3em;margin:20px 0 0}
+  #install li{margin-bottom:24px;padding-left:.3em}
+  #install li::marker{font-family:Sniglet,sans-serif;font-weight:800}
+  code{font-size:.85em;background:var(--code-bg);border-radius:4px;padding:1px 5px}
+  pre{font-size:14px;line-height:1.55;background:var(--ink);color:#E8ECF3;
+    border-radius:8px;padding:16px 18px;overflow-x:auto;margin:12px 0 0}
+  pre .k{color:#9FB8F0} pre .s{color:var(--pasta)}
+
+  footer{padding:96px 0 64px;color:var(--soft);font-size:16px}
+
+  @media (max-width:1000px){
+    .page{grid-template-columns:minmax(0,1fr)}
+    .table{position:relative;height:auto;padding-top:40px}
+    .bowl{--d:min(86vw,380px)}
+    main{padding-top:40px}
   }
-  a{color:inherit}
-  ::selection{background:var(--accent);color:var(--ink)}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-
-  /* ---- eyebrow / section labels ---- */
-  .eyebrow{
-    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
-  }
-
-  /* ---- top nav ---- */
-  header.nav{position:sticky;top:0;z-index:20;
-    backdrop-filter:blur(10px);background:rgba(23,22,28,.72);
-    border-bottom:1px solid var(--line);}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;
-    height:60px;max-width:var(--maxw);margin:0 auto;padding:0 28px}
-  .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:19px;letter-spacing:-.02em;text-decoration:none}
-  .brand b{color:var(--python)}
-  .nav-links{display:flex;gap:26px;align-items:center;font-size:14px}
-  .nav-links a{color:var(--muted);text-decoration:none;transition:color .15s}
-  .nav-links a:hover{color:var(--bone)}
-  .nav-gh{border:1px solid var(--line-strong);border-radius:999px;
-    padding:7px 15px;color:var(--bone)!important}
-  .nav-gh:hover{background:var(--ink-2)}
-  @media(max-width:620px){.nav-links a:not(.nav-gh){display:none}}
-
-  /* ---- hero ---- */
-  .hero{position:relative;padding:88px 0 72px}
-  .hero::before{content:"";position:absolute;inset:-20% 0 auto 0;height:520px;
-    background:radial-gradient(60% 100% at 72% 0,rgba(142,139,255,.16),transparent 70%);
-    pointer-events:none;z-index:0}
-  .hero-grid{position:relative;z-index:1;display:grid;
-    grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:44px}}
-  .hero h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:clamp(40px,6.4vw,68px);line-height:.98;letter-spacing:-.03em;
-    margin:18px 0 0}
-  .hero h1 .soup{
-    background:linear-gradient(96deg,var(--go),var(--vue) 42%,var(--python) 70%,var(--react));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lede{color:var(--muted);font-size:19px;max-width:38ch;margin:22px 0 0}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
-    font-weight:600;font-size:15px;border-radius:10px;padding:12px 20px;
-    transition:transform .12s ease,background .15s,border-color .15s}
-  .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--bone);color:var(--ink)}
-  .btn-primary:hover{background:#fff}
-  .btn-ghost{border:1px solid var(--line-strong);color:var(--bone)}
-  .btn-ghost:hover{background:var(--ink-2);border-color:var(--muted)}
-
-  /* ---- roster (the signature) ---- */
-  .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media(max-width:420px){.roster{grid-template-columns:repeat(2,1fr)}}
-  .tile{position:relative;background:var(--panel);border:1px solid var(--line);
-    border-radius:16px;padding:16px 14px 13px;overflow:hidden;
-    transition:transform .18s ease,border-color .18s,box-shadow .18s;
-    --hue:var(--muted)}
-  .tile .glyph{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:52px;line-height:.9;color:var(--hue);letter-spacing:-.04em;
-    display:block}
-  .tile .nm{font-weight:600;font-size:15px;margin-top:8px}
-  .tile .role{font-family:"JetBrains Mono",monospace;font-size:11px;
-    color:var(--faint);margin-top:2px;letter-spacing:.02em}
-  .tile::after{content:"";position:absolute;inset:0;border-radius:16px;
-    box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .18s;pointer-events:none}
-  .tile:hover{transform:translateY(-4px);border-color:transparent}
-  .tile:hover::after{box-shadow:inset 0 0 0 1px var(--hue),0 10px 30px -12px var(--hue)}
-  .tile:hover .glyph{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--hue) 55%,transparent))}
-  .t-go{--hue:var(--go)} .t-python{--hue:var(--python)} .t-react{--hue:var(--react)}
-  .t-vue{--hue:var(--vue)} .t-swift{--hue:var(--swift)}
-  .t-core{--hue:var(--bone)}
-  .t-core .glyph{font-size:40px;line-height:1.3}
-  .t-core .core-mark{display:inline-flex;gap:4px;align-items:flex-end;height:44px}
-  .t-core .core-mark i{width:6px;background:var(--bone);border-radius:2px;display:block}
-
-  /* load-in stagger */
-  .tile{opacity:0;transform:translateY(14px)}
-  .anim .tile{animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
-  .anim .tile:nth-child(1){animation-delay:.04s}
-  .anim .tile:nth-child(2){animation-delay:.10s}
-  .anim .tile:nth-child(3){animation-delay:.16s}
-  .anim .tile:nth-child(4){animation-delay:.22s}
-  .anim .tile:nth-child(5){animation-delay:.28s}
-  .anim .tile:nth-child(6){animation-delay:.34s}
-    @keyframes rise{to{opacity:1;transform:translateY(0)}}
-
-  /* ---- generic section ---- */
-  section{padding:76px 0;border-top:1px solid var(--line)}
-  .sec-head{max-width:60ch;margin-bottom:40px}
-  .sec-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
-    font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.05;
-    margin:12px 0 0}
-  .sec-head p{color:var(--muted);margin:14px 0 0;font-size:17px}
-
-  /* ---- why: principle cards ---- */
-  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:720px){.why-grid{grid-template-columns:1fr}}
-  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;
-    padding:26px 26px 28px;position:relative}
-  .card .k{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);
-    letter-spacing:.04em}
-  .card h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:21px;
-    letter-spacing:-.02em;margin:14px 0 8px}
-  .card p{color:var(--muted);font-size:15.5px;margin:0}
-
-  /* ---- cast: domain columns ---- */
-  .domains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-  @media(max-width:720px){.domains{grid-template-columns:1fr}}
-  .domain{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:8px 22px 12px}
-  .domain.full{margin-top:16px}
-  .domain.full .dhead{text-align:center}
-  .domain.full .agent{justify-content:center;flex-wrap:wrap}
-  .dhead{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
-    padding:16px 0 12px;border-bottom:1px solid var(--line)}
-  .agent{display:flex;align-items:center;gap:15px;padding:16px 0;--hue:var(--muted)}
-  .agent+.agent{border-top:1px solid var(--line)}
-  .agent .ini{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:36px;
-    line-height:1;letter-spacing:-.04em;color:var(--hue);width:32px;text-align:center;flex:none;
-    transition:filter .18s}
-  .agent:hover .ini{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--hue) 55%,transparent))}
-  .agent .meta{flex:none;width:80px}
-  .agent .nm{font-weight:600;font-size:16px}
-  .agent .rl{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);margin-top:3px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
-  .tag{font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.4;color:var(--muted);
-    background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 8px;white-space:nowrap}
-  /* subtle categories: library / pattern / anti-pattern */
-  .tag.lib{color:#B9C1F2;border-color:rgba(140,150,240,.34);background:rgba(140,150,240,.09)}
-  .tag.rule{color:#A6DCC0;border-color:rgba(78,214,154,.32);background:rgba(78,214,154,.08)}
-  .tag.anti{color:#E6B2B2;border-color:rgba(224,120,120,.36);background:rgba(224,120,120,.10)}
-  .domain.full .meta{width:auto}
-  .domain.full .tags{flex-basis:100%;justify-content:center;margin-top:4px}
-  .agent.t-go{--hue:var(--go)} .agent.t-python{--hue:var(--python)} .agent.t-react{--hue:var(--react)}
-  .agent.t-vue{--hue:var(--vue)} .agent.t-swift{--hue:var(--swift)}
-  .core-strip{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;
-    background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-    text-align:center;flex-wrap:wrap}
-  .core-strip .core-mark{display:inline-flex;gap:4px;align-items:flex-end;height:22px}
-  .core-strip .core-mark i{width:5px;background:var(--bone);border-radius:2px;display:block}
-  .core-strip .nm{font-weight:600}
-  .core-strip .rl{color:var(--muted);font-size:14px}
-
-  /* ---- install / code ---- */
-  .steps{display:grid;gap:16px}
-  .step{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-  .step .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;
-    color:var(--faint);width:40px;height:40px;display:grid;place-items:center;
-    border:1px solid var(--line);border-radius:10px;flex:none}
-  .step .body{min-width:0}
-  .step .body p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
-  pre{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;
-    background:#100F14;border:1px solid var(--line);border-radius:12px;
-    padding:16px 18px;overflow-x:auto;margin:12px 0 0;color:#D9D4E4}
-  pre .p{color:var(--faint)} pre .cmd{color:var(--vue)} pre .arg{color:var(--python)}
-  pre .key{color:var(--react)} pre .str{color:var(--go)}
-
-  /* ---- workflows ---- */
-  .flows{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:720px){.flows{grid-template-columns:1fr}}
-  .flow{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:24px}
-  .flow .chip{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:13px;
-    color:var(--bone);background:var(--panel);border:1px solid var(--line-strong);
-    border-radius:8px;padding:6px 12px}
-  .flow h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:19px;
-    margin:16px 0 6px;letter-spacing:-.02em}
-  .flow p{color:var(--muted);font-size:15px;margin:0}
-
-  /* ---- footer ---- */
-  footer{border-top:1px solid var(--line);padding:44px 0 60px}
-  .foot-in{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-  .foot-in .brand{font-size:17px}
-  .foot-links{display:flex;gap:22px;font-size:14px}
-  .foot-links a{color:var(--muted);text-decoration:none}
-  .foot-links a:hover{color:var(--bone)}
-  .foot-note{color:var(--faint);font-size:13px;margin-top:22px}
-
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-
-  @media(prefers-reduced-motion:reduce){
+  @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .tile{opacity:1!important;transform:none!important;animation:none!important}
-    *{transition:none!important}
+    .l,.plug{transition:none}
   }
 </style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top">alphabet<b>soup</b></a>
-    <nav class="nav-links">
-      <a href="#why">Why</a>
-      <a href="#cast">Plugins</a>
-      <a href="#install">Install</a>
-      <a class="nav-gh" href="https://github.com/austin1howard/alphabetsoup">GitHub ↗</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <!-- HERO -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">A Claude Code plugin marketplace</span>
-        <h1>Same opinions.<br><span class="soup">Every repo.</span></h1>
-        <p class="lede">Skills that make Claude build the way you do: per-language conventions, one repo shape, Makefile-first commands, specs that stay current, and code walkthroughs you review together.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#install">Install</a>
-          <a class="btn btn-ghost" href="https://github.com/austin1howard/alphabetsoup">View on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="roster" id="roster" aria-label="Plugins">
-        <div class="tile t-go"><span class="glyph">G</span><div class="nm">go</div><div class="role">backend</div></div>
-        <div class="tile t-python"><span class="glyph">P</span><div class="nm">python</div><div class="role">backend</div></div>
-        <div class="tile t-react"><span class="glyph">R</span><div class="nm">react</div><div class="role">frontend</div></div>
-        <div class="tile t-vue"><span class="glyph">V</span><div class="nm">vue</div><div class="role">frontend</div></div>
-        <div class="tile t-swift"><span class="glyph">S</span><div class="nm">swift</div><div class="role">native</div></div>
-        <div class="tile t-core"><span class="glyph core-mark" aria-hidden="true"><i style="height:16px"></i><i style="height:30px"></i><i style="height:22px"></i></span><div class="nm">alphabetsoup</div><div class="role">core skills</div></div>
-      </div>
-    </div>
+<div class="page">
+  <div class="table" aria-hidden="true">
+    <div class="bowl"><div class="enamel" id="enamel"><div class="broth" id="broth"></div></div></div>
   </div>
 
-  <!-- WHY -->
-  <section id="why">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Design</span>
-        <h2>One session. Shared opinions.</h2>
-        <p>Current models handle a whole task in one context. Splitting work across agents adds hand-offs and re-explained context, and costs more tokens than it saves. What's still worth packaging is the opinion, so the code looks familiar when you review it.</p>
-      </div>
-      <div class="why-grid">
-        <div class="card">
-          <div class="k">// conventions</div>
-          <h3>Loaded when the language is</h3>
-          <p>Each language plugin carries its library picks, patterns, anti-patterns, layout, and testing setup. Claude loads them before it writes that language, so only the stacks a repo actually uses cost context.</p>
-        </div>
-        <div class="card">
-          <div class="k">// structure</div>
-          <h3>Every repo has the same shape</h3>
-          <p>One layout, one project-guide format (summary, golden rules, layout, commands), and the same make targets everywhere. Claude runs make, never the raw tool, so the commands CI runs match the ones you run.</p>
-        </div>
-        <div class="card">
-          <div class="k">// throughline</div>
-          <h3>Specs carry intent over time</h3>
-          <p>Product, architecture, domain, features, decisions. Each spec says what the system does and why, and is updated in the same change as the code, so the code is always reviewed against the current spec.</p>
-        </div>
-        <div class="card">
-          <div class="k">// review</div>
-          <h3>Paired, then independent</h3>
-          <p>Walk a diff stop by stop, tour an unfamiliar codebase, or trace an error back to its cause, together. When a second opinion matters, a reviewer and a security reviewer each check the change in a fresh context.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main>
+    <header data-word="alphabetsoup">
+      <h1>alphabetsoup</h1>
+      <p>These are my opinions on how software should be built, written down as skills for Claude Code. In a repo set up with them, Claude picks the libraries I'd pick, lays the project out the way I would, runs the same make targets I run, and keeps the specs in step with the code.</p>
+      <p>The first version was a team of agents: an architect writing specs, one engineer per language, and a lot of rules about hand-offs. Models got good enough that one session can do the whole job, and the hand-offs started costing more than they saved. Version 2 keeps the opinions and drops the org chart.</p>
+      <div class="links"><a href="https://github.com/austin1howard/alphabetsoup">Source on GitHub</a><a href="#install">Try it</a></div>
+    </header>
 
-  <!-- CAST -->
-  <section id="cast">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Plugins</span>
-        <h2>A core plugin, plus one per language.</h2>
-        <p>Each language plugin ships its conventions and a scaffold (init, Makefile, Dockerfile, CI recipe). Enable only the ones your stack uses.</p>
-      </div>
-      <div class="domains">
-        <div class="domain">
-          <div class="dhead">backend</div>
-          <div class="agent t-go"><span class="ini">G</span><div class="meta"><div class="nm">go</div><div class="rl">Go</div></div><div class="tags"><span class="tag lib">sqlc + pgx</span><span class="tag rule">accept interfaces, return structs</span><span class="tag lib">huma + chi</span><span class="tag anti">no ORM</span><span class="tag lib">slog</span></div></div>
-          <div class="agent t-python"><span class="ini">P</span><div class="meta"><div class="nm">python</div><div class="rl">Python</div></div><div class="tags"><span class="tag lib">pydantic v2</span><span class="tag rule">explicit SQL</span><span class="tag anti">no ORM</span><span class="tag rule">functions, not classes</span><span class="tag anti">no mypy</span></div></div>
-        </div>
-        <div class="domain">
-          <div class="dhead">frontend</div>
-          <div class="agent t-react"><span class="ini">R</span><div class="meta"><div class="nm">react</div><div class="rl">React</div></div><div class="tags"><span class="tag lib">Zustand</span><span class="tag rule">derive, don't duplicate</span><span class="tag lib">React Query</span><span class="tag anti">no useEffect fetching</span><span class="tag lib">React Router</span></div></div>
-          <div class="agent t-vue"><span class="ini">V</span><div class="meta"><div class="nm">vue</div><div class="rl">Vue 3</div></div><div class="tags"><span class="tag rule">&lt;script setup&gt;</span><span class="tag lib">Pinia</span><span class="tag rule">composables</span><span class="tag lib">oxfmt</span><span class="tag anti">no Options API</span></div></div>
-        </div>
-        <div class="domain">
-          <div class="dhead">native</div>
-          <div class="agent t-swift"><span class="ini">S</span><div class="meta"><div class="nm">swift</div><div class="rl">Swift</div></div><div class="tags"><span class="tag rule">struct-first</span><span class="tag lib">GRDB</span><span class="tag anti">no force unwrap</span><span class="tag rule">strict concurrency</span><span class="tag lib">Swift Testing</span></div></div>
-        </div>
-      </div>
-      <div class="domain full">
-        <div class="dhead">core</div>
-        <div class="agent"><div class="meta"><div class="nm">alphabetsoup</div><div class="rl">standards, testing bar, specs, CI, walkthroughs, review</div></div><div class="tags"><span class="tag rule">make, never raw tools</span><span class="tag rule">≥ 80% coverage</span><span class="tag anti">no mocking owned code</span><span class="tag rule">specs updated with code</span><span class="tag lib">GitHub or GitLab</span></div></div>
-      </div>
-    </div>
-  </section>
+    <section id="plugins">
+      <h2>What's in it</h2>
+      <p>A core plugin, plus one per language. Each language plugin has its conventions, which Claude loads before it touches that language, and a scaffold for starting a project in it.</p>
+      <ul class="plugs">
+        <li class="plug t-core" data-word="alphabetsoup"><b>alphabetsoup</b>
+          <p class="what">The parts that don't depend on language.</p>
+          <p>Every repo has the same layout and a project guide in the same four sections. Claude runs make targets, never the raw tools, and CI calls those same targets one job at a time, on GitHub or GitLab. Coverage stays at 80% or above, and code I own doesn't get mocked. Specs change in the same commit as the code. Commits are small, green, and on a branch, never on main.</p></li>
+        <li class="plug t-go" data-word="go"><b>go</b>
+          <p>sqlc over pgx, and no ORM. huma on chi for HTTP, slog for logging. Accept interfaces, return structs.</p></li>
+        <li class="plug t-python" data-word="python"><b>python</b>
+          <p>pydantic v2 at the edges and explicit SQL underneath, no ORM. Functions before classes. uv and ruff, and no mypy.</p></li>
+        <li class="plug t-react" data-word="react"><b>react</b>
+          <p>React Query for server state, Zustand for the rest, React Router for routes. Derive state instead of copying it, and never fetch in a useEffect.</p></li>
+        <li class="plug t-vue" data-word="vue"><b>vue</b>
+          <p>Script setup and composables, Pinia for stores, no Options API. oxlint, ESLint, and oxfmt keep it tidy.</p></li>
+        <li class="plug t-swift" data-word="swift"><b>swift</b>
+          <p>Structs first, strict concurrency, and no force unwraps. GRDB for storage, Swift Testing for tests.</p></li>
+      </ul>
+    </section>
 
-  <!-- INSTALL -->
-  <section id="install">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Install</span>
-        <h2>Register the marketplace, then bootstrap.</h2>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">1</div>
-          <div class="body">
-            <strong>Register the marketplace</strong> in your project's <code class="mono">.claude/settings.json</code>.
-            <pre>{
-  <span class="key">"extraKnownMarketplaces"</span>: {
-    <span class="key">"alphabetsoup"</span>: { <span class="key">"source"</span>: { <span class="key">"source"</span>: <span class="str">"github"</span>, <span class="key">"repo"</span>: <span class="str">"austin1howard/alphabetsoup"</span> } }
+    <section id="commands">
+      <h2>The four I run by hand</h2>
+      <p>Everything else loads on its own when the work calls for it.</p>
+      <dl>
+        <dt data-word="bootstrap"><span class="chip">/alphabetsoup:bootstrap</span></dt>
+        <dd>Sets up a new repo, or lists what an existing one is missing and fixes only what I approve.</dd>
+        <dt data-word="ci"><span class="chip">/alphabetsoup:ci</span></dt>
+        <dd>Writes CI with lint, typecheck, test, build, and release as separate jobs, so a failure shows up by name. Moving between GitHub and GitLab means regenerating one file.</dd>
+        <dt data-word="walkthrough"><span class="chip">/alphabetsoup:walkthrough</span></dt>
+        <dd>Walks a diff or an unfamiliar codebase with me one stop at a time, or traces a question like "why does this error happen" back to the line that causes it.</dd>
+        <dt data-word="review"><span class="chip">/alphabetsoup:review</span></dt>
+        <dd>Hands the change to a reviewer and a security reviewer, each in a fresh context, so the second opinion isn't biased by the first.</dd>
+      </dl>
+    </section>
+
+    <section id="testing" data-word="evals">
+      <h2>How I know it works</h2>
+      <p>A skill that never loads is just a file. Every skill has eval cases: Claude gets a realistic prompt with and without the plugin, and graders check that the skill loaded and that the result changed because of it. Every language's scaffold is generated from scratch in CI and has to pass its own checks and build its image.</p>
+    </section>
+
+    <section id="install" data-word="install">
+      <h2>Try it</h2>
+      <ol>
+        <li>Add the marketplace to <code>.claude/settings.json</code>:
+<pre>{
+  <span class="k">"extraKnownMarketplaces"</span>: {
+    <span class="k">"alphabetsoup"</span>: { <span class="k">"source"</span>: { <span class="k">"source"</span>: <span class="s">"github"</span>, <span class="k">"repo"</span>: <span class="s">"austin1howard/alphabetsoup"</span> } }
   }
-}</pre>
-          </div>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <div class="body">
-            <strong>Install the core plugin and bootstrap.</strong>
-            <pre><span class="cmd">/plugin</span> <span class="arg">install</span> alphabetsoup@alphabetsoup
-<span class="cmd">/alphabetsoup:bootstrap</span></pre>
-            <p>Bootstrap detects or asks for your stack, enables the language plugins, and scaffolds the repo. On an existing repo it lists the gaps and changes only what you approve.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+}</pre></li>
+        <li>Install the core plugin and bootstrap:
+<pre>/plugin install alphabetsoup@alphabetsoup
+/alphabetsoup:bootstrap</pre></li>
+      </ol>
+    </section>
 
-  <!-- WORKFLOWS -->
-  <section id="workflows">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Skills</span>
-        <h2>Four commands. The rest loads on its own.</h2>
-        <p>Standards, the testing bar, specs, and each language's conventions load automatically when the work calls for them.</p>
-      </div>
-      <div class="flows">
-        <div class="flow">
-          <span class="chip">/alphabetsoup:bootstrap</span>
-          <h3>Bootstrap</h3>
-          <p>Scaffold a new repo or adopt an existing one: layout, project guide, make targets, specs, Docker, compose, CI.</p>
-        </div>
-        <div class="flow">
-          <span class="chip">/alphabetsoup:ci [github|gitlab]</span>
-          <h3>CI</h3>
-          <p>Lint, typecheck, test, build, and release, each its own job per domain. Every job runs one make target, so switching providers just regenerates one thin file.</p>
-        </div>
-        <div class="flow">
-          <span class="chip">/alphabetsoup:walkthrough</span>
-          <h3>Walkthrough</h3>
-          <p>A diff, a codebase tour, or "how does X work / why this error". One stop at a time with line references; it waits for you, and records the changes you ask for.</p>
-        </div>
-        <div class="flow">
-          <span class="chip">/alphabetsoup:review</span>
-          <h3>Review</h3>
-          <p>Independent fresh-context review: correctness and conventions, security, or both. Findings come back ranked with fixes.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-in">
-      <a class="brand" href="#top">alphabet<b>soup</b></a>
-      <div class="foot-links">
-        <a href="https://github.com/austin1howard/alphabetsoup">GitHub</a>
-        <a href="https://github.com/austin1howard/alphabetsoup#readme">README</a>
-        <a href="#install">Install</a>
-      </div>
-    </div>
-    <p class="foot-note">Conventions in the plugins, intent in the specs, commands in make.</p>
-  </div>
-</footer>
+    <footer>Austin Howard, 2026. Source on <a href="https://github.com/austin1howard/alphabetsoup">GitHub</a>.</footer>
+  </main>
+</div>
 
 <script>
-  // Trigger the roster stagger once the tiles are on screen (respects reduced-motion via CSS).
-  var roster = document.getElementById('roster');
-  if (roster && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function(e){
-      if (e[0].isIntersecting){ roster.classList.add('anim'); io.disconnect(); }
-    }, {threshold:.3});
-    io.observe(roster);
+(function(){
+  var broth = document.getElementById('broth'), enamel = document.getElementById('enamel');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spots = [].slice.call(document.querySelectorAll('[data-word]'));
+  var words = spots.map(function(e){ return e.dataset.word; });
+
+  // Pool: enough of each letter for any word, plus filler.
+  var need = {};
+  words.forEach(function(w){
+    var c = {}; w.split('').forEach(function(ch){ c[ch] = (c[ch]||0) + 1; });
+    for (var k in c) need[k] = Math.max(need[k]||0, c[k]);
+  });
+  var chars = [];
+  for (var k in need) for (var i = 0; i < need[k]; i++) chars.push(k);
+  'abcdeghiklmnoprstuvwy'.split('').forEach(function(ch, i){ if (i % 2 === 0) chars.push(ch); });
+
+  var D, homes = [], letters = chars.map(function(ch){
+    var el = document.createElement('span');
+    el.className = 'l'; el.textContent = ch; broth.appendChild(el);
+    return {ch:ch, el:el, x:0, y:0, r:0, rot0:Math.random()*80-40,
+            ph:Math.random()*6.28, sp:.25+Math.random()*.35, t:null};
+  });
+
+  // Enamel specks.
+  for (var s = 0; s < 34; s++){
+    var sp = document.createElement('i'), a = Math.random()*6.28, r = 46 + Math.random()*3, z = 1.5 + Math.random()*2;
+    sp.className = 'speck';
+    sp.style.cssText = 'width:'+z+'px;height:'+z+'px;left:calc('+(50+r*Math.cos(a))+'% - '+z/2+'px);top:calc('+(50+r*Math.sin(a))+'% - '+z/2+'px)';
+    enamel.appendChild(sp);
   }
+
+  function layout(){
+    D = broth.clientWidth;
+    broth.style.fontSize = (D*.075) + 'px';
+    // Scatter homes inside the broth, clear of the centre line where words form.
+    letters.forEach(function(L){
+      for (var tries = 0, x, y; tries < 60; tries++){
+        var a = Math.random()*6.28, rr = Math.sqrt(Math.random())*D*.4;
+        x = rr*Math.cos(a); y = rr*Math.sin(a);
+        if (Math.abs(y) < D*.11) continue;
+        if (letters.every(function(o){ return o === L || !o.hx && o.hx !== 0 || Math.hypot(o.hx-x, o.hy-y) > D*.075; })) break;
+      }
+      L.hx = x; L.hy = y;
+      if (!L.placed){ L.x = x; L.y = y; L.placed = true; }
+    });
+    spell(current, true);
+  }
+
+  var current = 'alphabetsoup';
+  function spell(word, force){
+    if (word === current && !force) return;
+    current = word;
+    letters.forEach(function(L){ L.t = null; });
+    var n = word.length, gap = Math.min(D*.068, D*.8/n), sc = Math.min(1.12, gap/(D*.06));
+    word.split('').forEach(function(ch, i){
+      var tx = (i - (n-1)/2)*gap, best = null, bd = Infinity;
+      letters.forEach(function(L){
+        if (L.ch !== ch || L.t) return;
+        var d = Math.hypot(L.x - tx, L.y);
+        if (d < bd){ bd = d; best = L; }
+      });
+      if (best) best.t = {x:tx, y:0, s:sc};
+    });
+    letters.forEach(function(L){ L.el.classList.toggle('up', !!L.t); });
+    document.querySelectorAll('.plug').forEach(function(p){ p.classList.toggle('on', p.dataset.word === word); });
+    if (still) frame(0);
+  }
+
+  function frame(ms){
+    var t = ms/1000;
+    letters.forEach(function(L){
+      var gx, gy, gr, gs, k;
+      if (L.t){ gx = L.t.x; gy = L.t.y; gr = 0; gs = L.t.s; k = .09; }
+      else {
+        var w = still ? 0 : 1;
+        gx = L.hx + w*Math.sin(t*L.sp + L.ph)*D*.022;
+        gy = L.hy + w*Math.cos(t*L.sp*.8 + L.ph)*D*.018;
+        gr = L.rot0 + w*Math.sin(t*L.sp*.6 + L.ph)*25; gs = .92; k = .035;
+      }
+      if (still) k = 1;
+      L.x += (gx - L.x)*k; L.y += (gy - L.y)*k; L.r += (gr - L.r)*k;
+      L.s = L.s == null ? gs : L.s + (gs - L.s)*k;
+      L.el.style.transform = 'translate('+L.x.toFixed(1)+'px,'+L.y.toFixed(1)+'px) rotate('+L.r.toFixed(1)+'deg) scale('+L.s.toFixed(3)+')';
+    });
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  // Spell whatever is being read.
+  var seen = new Map();
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ seen.set(e.target, e.isIntersecting); });
+    var hit = spots.filter(function(el){ return seen.get(el); }).pop();
+    if (hit) spell(hit.dataset.word);
+  }, {rootMargin:'-35% 0px -55% 0px'});
+  spots.forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.plug, dt').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ spell(el.dataset.word); });
+  });
+
+  addEventListener('resize', function(){ if (broth.clientWidth !== D) layout(); });
+  layout();
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>

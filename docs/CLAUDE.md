@@ -15,45 +15,27 @@ The public GitHub Pages site. Keep it in sync when plugins are added, renamed, o
 
 ## Content rules
 
-- **Audience is engineers.** State the mechanic plainly; no marketing register, no hype.
-- **No filesystem paths or file names** outside `#install`. Say "domain," not `backend/`; "project guide," not `CLAUDE.md`. Slash-command chips are fine. Check: `grep -nE '/|\.md|\.json' index.html` — every non-URL, non-tag hit must be in `#install` or a command chip.
-- **Terse.** Same authoring standard as the rest of the repo.
+- **Personal, first person.** It's my page, linked from a resume — not a product. No selling, no CTAs, no marketing register.
+- **Opinions as sentences**, not tag chips. Use the genuinely opinionated picks from each `conventions` skill (specific libraries, "no ORM"), never generic advice.
+- **No filesystem paths or file names** outside `#install` or a `.chip`. Lowercase `a/b` text also trips the lint. `make check` enforces this.
+- **Terse.**
 
-## Design system
+## Design
 
-Defined once in `:root` (top of `<style>`):
+Enamelware soup bowl. Tokens in `:root`: `--enamel` page, `--rim` cobalt (rim + links), `--ink`/`--soft` text, `--broth`, `--pasta`, `--crust`. No language hues; color lives in the bowl.
 
-- **Base palette** — warm ink background (`--ink`), warm-bone text (`--bone`), hairline borders (`--line`). Everything structural is monochrome. `--accent` is for selection and focus ring only.
-- **Language hues** — one CSS var per language plugin (`--go`, `--python`, `--react`, `--vue`, `--swift`), from the language's own identity. Color appears **only** on language initials/names and convention tags.
-- **Convention tags** — `.tag.lib` (library, indigo), `.tag.rule` (pattern, green), `.tag.anti` (anti-pattern, rose). Low-saturation on purpose. One line each (`white-space:nowrap`).
-- **Type** — Bricolage Grotesque (display + letters), Hanken Grotesk (body), JetBrains Mono (commands/labels).
+- **Type**: Sniglet 800 (wordmark, plugin names, pasta letters), Atkinson Hyperlegible (body/headings), Spline Sans Mono (code only).
+- **The bowl** is the one bold element: sticky left column on desktop, top of page under 1000px. Every `[data-word]` element is a scroll target; when it crosses the middle of the viewport, pasta letters swim to spell its word (hovering a plugin row or command does the same). The letter pool is computed from all `data-word` values, so new words just work. Reduced motion: no drift, letters jump.
+- Nothing else animates. No cards, no eyebrows, no all-caps labels.
 
-## Page structure (in order)
+## Structure
 
-1. **Hero** — thesis + lede + CTAs; `.roster` of monogram tiles, one `.tile.t-<lang>` per language + one `.t-core`.
-2. **Design** (`#why`) — one-session framing + four `.card`s. Edit only if the model of the marketplace changes.
-3. **Plugins** (`#cast`) — `.domains` grid (backend / frontend / native), one `.agent` row per language with `.ini` + `.tags`; `.domain.full` core strip below with the core plugin's tags.
-4. **Install** (`#install`) — two steps. Only place paths live.
-5. **Skills** (`#workflows`) — the user-invoked core commands (`.flow` cards).
-6. **Footer.**
+Header (intro + 1.0→2.0 history) · `#plugins` (`ul.plugs`, one `li.plug.t-<lang>` per plugin; lint requires the `t-<lang>` class) · `#commands` (`dl`, one `dt`/`dd` per user-invoked core skill) · `#testing` · `#install` · footer.
 
-## Adding a language
+## Adding / removing a language
 
-When `/new-plugin` creates `<lang>` in domain `<backend|frontend|native|…>`, edit `index.html`:
-
-1. **Hue var** — `--<lang>:#RRGGBB;` in `:root`, distinct from existing hues.
-2. **Hue bindings** — `.t-<lang>{--hue:var(--<lang>)}` on the `.t-*` tile line **and** `.agent.t-<lang>{...}` on the `.agent.t-*` line.
-3. **Hero tile** — `<div class="tile t-<lang>">` in `.roster`: glyph = initial, `.nm` = plugin name, `.role` = domain. Extend `.anim .tile:nth-child(N)` delays (~`.06s` each) if needed.
-4. **Domain row** — `.agent.t-<lang>` in the matching `.domain` with 3–5 `.tag`s taken from its `conventions` skill: the **genuinely opinionated** picks (specific libraries, negations like "no ORM"), never generic advice. `lib` tags are just the library name; trim `rule`/`anti` to the shortest phrase. Interleave categories. New domain → new `.domain` card (grid is 3 columns).
-
-## Changing / removing
-
-- **Rename** — tile, domain row, hue var/classes, prose. `grep -n '<old>' index.html`.
-- **Remove** — tile, row, hue var, both bindings; fix stagger.
-- **New core command** — add a `.flow` card in `#workflows`.
+Add or remove its `li.plug.t-<lang> data-word="<lang>"` row in `#plugins`, keeping backend → frontend → native order. Rename: `grep -n '<old>' index.html`.
 
 ## Before committing
 
-- Preview: `open docs/index.html`.
-- Every plugin in `.claude-plugin/marketplace.json` has a tile and row; nothing removed lingers.
-- Re-run the path-leak grep.
+Preview with `open docs/index.html`; scroll through and watch the bowl. Headless check: Chrome `--headless=new --force-prefers-reduced-motion --screenshot` (reduced motion makes letters settle instantly).
