@@ -24,7 +24,7 @@ The public GitHub Pages site. Keep it in sync when plugins are added, renamed, o
 
 Enamelware soup bowl on a dark slate table. Tokens in `:root`: `--table` page, `--rim` cobalt, `--link`, `--ink`/`--soft` text, `--broth`, `--pasta`, `--crust`. No language hues; color lives in the bowl.
 
-- **Type**: Quicksand 700 (wordmark, plugin names; pasta letters get a `-webkit-text-stroke` to read as noodles), Atkinson Hyperlegible (body/headings), Spline Sans Mono (code only).
+- **Type**: Comfortaa 700 (wordmark, plugin names; pasta letters get a `-webkit-text-stroke` to read as noodles), Atkinson Hyperlegible (body/headings), Spline Sans Mono (code only).
 - **The bowl** is the one bold element: sticky left column on desktop, top of page under 1000px. Every `[data-word]` element is a scroll target; when it crosses the middle of the viewport, pasta letters swim to spell its word (hovering a plugin row or command does the same). The letter pool is computed from all `data-word` values, so new words just work. Reduced motion: no drift, letters jump.
 - Nothing else animates. No cards, no eyebrows, no all-caps labels.
 
