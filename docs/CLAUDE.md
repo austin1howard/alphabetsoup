@@ -10,54 +10,32 @@ The public GitHub Pages site. Keep it in sync when plugins are added, renamed, o
 
 ## Files
 
-- `index.html` — the entire site. Self-contained: all CSS/JS inline. Only external load is Google Fonts (`<link>` in `<head>`).
+- `index.html` — the entire site. Self-contained: all CSS/JS inline. External loads: Google Fonts (`<link>` in `<head>`) and `evals.json` from raw.githubusercontent.com (master).
 - `.nojekyll` — empty marker.
 
 ## Content rules
 
-- **Audience is engineers.** State the mechanic plainly; no marketing register, no hype.
-- **No filesystem paths or file names** anywhere except the Getting Started / Install steps. Say "domain," not `backend/`; never name `specs/`, `INTERACTION.md`, etc. outside Install. The only path allowed elsewhere is none — check with `grep -nE '/|\.md|\.json' index.html` and confirm every hit is inside `#install`.
-- **Terse.** Same authoring standard as the rest of the repo.
-- `aspen` in prose is wrapped in `<span class="aspen">` so it renders in its hue.
+- **Personal, first person.** It's my page, linked from a resume — not a product. No selling, no CTAs, no marketing register.
+- **Opinions as sentences**, not tag chips. Use the genuinely opinionated picks from each `conventions` skill (specific libraries, "no ORM"), never generic advice.
+- **No filesystem paths or file names** outside `#install` or a `.chip`. Lowercase `a/b` text also trips the lint. `make check` enforces this.
+- **Terse.**
 
-## Design system
+## Design
 
-Defined once in `:root` (top of `<style>`):
+Enamelware soup bowl on a dark slate table. Tokens in `:root`: `--table` page, `--rim` cobalt, `--link`, `--ink`/`--soft` text, `--broth`, `--pasta`, `--crust`. No language hues; color lives in the bowl.
 
-- **Base palette** — warm ink background (`--ink`), warm-bone text (`--bone`), hairline borders (`--line`). Everything structural is monochrome.
-- **Agent hues** — one CSS var per agent (`--aspen`, `--gale`, `--pat`, `--randy`, `--vic`), each drawn from its language's own identity (Go cyan, Python gold, Vue green, React cyan, blueprint indigo for the architect). Color appears **only** on agent initials/names and on the convention tags — nowhere else. Don't add accent color beyond those.
-- **Convention tags** — three subtle category tints: `.tag.lib` (library, indigo), `.tag.rule` (pattern, green), `.tag.anti` (anti-pattern, rose). Kept low-saturation on purpose. Tags sit beside the name in the two domain columns; in the full-width specs strip they wrap centered below (CSS handles this). Keep each tag one line — they `white-space:nowrap`.
-- **Type** — Bricolage Grotesque (display + letters), Hanken Grotesk (body), JetBrains Mono (commands/labels).
+- **Type**: Comfortaa 700 (wordmark, plugin names; pasta letters get a `-webkit-text-stroke` to read as noodles), Atkinson Hyperlegible (body/headings), Spline Sans Mono (code only).
+- **The bowl** is the one bold element: sticky left column on desktop, top of page under 1000px. Every `[data-word]` element is a scroll target; when it crosses the middle of the viewport, pasta letters swim to spell its word (hovering a plugin row or command does the same). The letter pool is computed from all `data-word` values, so new words just work. Reduced motion: no drift, letters jump.
+- Nothing else animates. No cards, no eyebrows, no all-caps labels.
 
-## Page structure (in order)
+## Structure
 
-1. **Hero** — thesis headline + lede + CTAs; the **roster** (`.roster`) of monogram tiles, one `.tile` per agent + one `.t-core` tile.
-2. **Design** (`#why`) — agent-vs-human framing + four decision `.card`s. Not per-plugin; edit only if the coordination model changes.
-3. **Plugins** (`#cast`) — the domain layout: `.core-strip` (alphabetsoup) on top, `.domains` grid (backend / frontend columns) in the middle, `.domain.full` (specs / aspen) stretched below. Each agent is an `.agent` row with a colored `.ini` initial.
-4. **Install** (`#install`) — the two setup steps. Only place paths/commands live.
-5. **Skills** (`#workflows`) — the two slash commands.
-6. **Footer.**
+Header (intro + 1.0→2.0 history) · `#plugins` (`ul.plugs`, one `li.plug.t-<lang>` per plugin; lint requires the `t-<lang>` class) · `#commands` (`dl`, one `dt`/`dd` per user-invoked core skill) · `#testing` (results table rendered client-side from `evals.json` fetched off GitHub master; refresh with `make eval-summary`) · `#install` · footer.
 
-## Adding a plugin
+## Adding / removing a language
 
-When `/new-plugin` creates agent `<name>` for `<Language>` in domain `<backend|frontend|…>`, make five edits to `index.html`:
-
-1. **Hue var** — in `:root`, add `--<name>:#RRGGBB;` using a color from the language's identity, distinct from existing hues.
-2. **Hue class bindings** — add `.t-<name>{--hue:var(--<name>)}` to the `.tile.t-*` line (~L115) **and** `.agent.t-<name>{--hue:var(--<name>)}` to the `.agent.t-*` lines (~L170).
-3. **Hero tile** — add a `<div class="tile t-<name>">` to `.roster` (copy an existing tile; set glyph to the initial, `.nm` to the name, `.role` to `<Language> · <domain>`).
-4. **Stagger** (optional polish) — extend the `.anim .tile:nth-child(N)` delays so the new tile is covered; add ~`.06s` per index.
-5. **Domain column** — add an `.agent` row to the matching `.domain` in `#cast`, including a `.tags` block of 3–5 `.tag`s. Pull those from the plugin's `CONVENTIONS.md`: pick the **genuinely opinionated** picks (specific libraries, and especially the negations — "no ORM", "no Options API"), never generic advice. Class each tag by category: `lib` (library pick), `rule` (pattern to enforce), or `anti` (anti-pattern / "no X"), e.g. `<span class="tag anti">no ORM</span>`. Keep tags short: a `lib` tag is just the library name (no parenthetical "why"); trim `rule`/`anti` to the shortest phrase that keeps the meaning. Order them so adjacent tags are different categories — colors should interleave, not cluster. If the domain is new, add a `.domain` card (and confirm `.domains` still fits — it is a 2-col grid; widen to `repeat(3,1fr)` if needed).
-
-Also refresh the concrete example in the Plugins section subhead ("gale for Go, pat for Python, randy for React") if it goes stale.
-
-## Changing / removing a plugin
-
-- **Rename** — update the tile, the domain-column row, the hue var/class names, and any prose mention. Grep the old name: `grep -n '<oldname>' index.html`.
-- **Remove** — delete its tile, its domain-column row, its hue var and both `.t-<name>` bindings. Fix the stagger nth-child count.
-- **Retarget domain** — move the `.agent` row to the new `.domain`; update the tile `.role`.
+Add or remove its `li.plug.t-<lang> data-word="<lang>"` row in `#plugins`, keeping backend → frontend → native order. Rename: `grep -n '<old>' index.html`.
 
 ## Before committing
 
-- Preview: `open docs/index.html`.
-- Confirm every agent in `.claude-plugin/marketplace.json` has a tile and a domain row, and no removed agent lingers.
-- Re-run the path-leak grep above.
+Preview with `open docs/index.html`; scroll through and watch the bowl. Headless check: Chrome `--headless=new --force-prefers-reduced-motion --screenshot` (reduced motion makes letters settle instantly).
