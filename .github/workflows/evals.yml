@@ -12,8 +12,7 @@ on:
         default: "3"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 # One eval run at a time; a second dispatch queues behind the first.
 concurrency:
@@ -26,7 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      RESULTS_BRANCH: evals/results
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,14 +33,7 @@ jobs:
         with: { node-version: 24 }
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
-      - name: Start from the open results PR, if any
-        # Its evals.json may hold newer results than the base branch; summary keeps the newest per case.
-        run: |
-          if git fetch --depth=1 origin "$RESULTS_BRANCH" 2>/dev/null; then
-            git checkout FETCH_HEAD -- docs/evals.json
-          fi
       - name: Evals
-        id: evals
         run: make eval ONLY="$PLUGIN" EVAL_MAX_COST="$MAX_COST"
         env:
           PLUGIN: ${{ inputs.plugin }}
@@ -56,26 +47,3 @@ jobs:
         with:
           name: eval-results
           path: plugins/*/evals/results/
-      - name: Open or update the results PR
-        # A single fixed branch means at most one results PR; later runs force-push onto it.
-        if: ${{ !cancelled() && steps.evals.outcome != 'skipped' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.ref_name }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          OUTCOME: ${{ steps.evals.outcome }}
-          PLUGIN: ${{ inputs.plugin }}
-        run: |
-          git add docs/evals.json docs/index.html
-          if git diff --cached --quiet; then
-            echo "No result changes."; exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898783+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Update eval results (${PLUGIN:-all})"
-          git push --force origin "HEAD:refs/heads/$RESULTS_BRANCH"
-          body=$(printf 'Eval run: %s (evals %s)\n\n%s\n' "$RUN_URL" "$OUTCOME" "$(python3 tests/eval_summary.py --markdown)")
-          if [ -n "$(gh pr list --head "$RESULTS_BRANCH" --state open --json number --jq '.[0].number')" ]; then
-            gh pr edit "$RESULTS_BRANCH" --body "$body"
-          else
-            gh pr create --head "$RESULTS_BRANCH" --base "$BASE" --title "Update eval results" --body "$body"
-          fi

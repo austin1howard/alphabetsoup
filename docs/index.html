@@ -169,27 +169,7 @@
     <section id="testing" data-word="evals">
       <h2>How I know it works</h2>
       <p>A skill that never loads is just a file. Every skill has eval cases: Claude gets a realistic prompt with and without the plugin, and graders check that the skill loaded and that the result changed because of it. Every language's scaffold is generated from scratch in CI and has to pass its own checks and build its image.</p>
-      <!-- evals:start -->
-<p class="evals-sum">16 of 16 cases pass. Latest run Nov 27, 2026 on claude-sonnet-5-5. Each case runs three times with the plugin and three without; scores are the mean. The skips cases check that a plugin stays quiet when it isn't relevant, so there the two should match.</p>
-<table class="evals"><thead><tr><th>Plugin</th><th>Case</th><th>With</th><th>Without</th></tr></thead><tbody>
-<tr><td>alphabetsoup</td><td>ci-github</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.1"></span>0.10</td></tr>
-<tr><td></td><td>skips-trivia</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:1"></span>1.00</td></tr>
-<tr><td></td><td>specs-new-feature</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.71"></span>0.71</td></tr>
-<tr><td></td><td>standards-add-command</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.25"></span>0.25</td></tr>
-<tr><td></td><td>testing-bugfix-regression</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.44"></span>0.44</td></tr>
-<tr><td></td><td>walkthrough-explain-error</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.47"></span>0.47</td></tr>
-<tr><td>go</td><td>skips-python</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:1"></span>1.00</td></tr>
-<tr><td></td><td>writes-go</td><td class="w"><span class="bar" style="--v:0.92"></span>0.92</td><td class="wo"><span class="bar" style="--v:0.46"></span>0.46</td></tr>
-<tr><td>python</td><td>skips-go</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:1"></span>1.00</td></tr>
-<tr><td></td><td>writes-python</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.5"></span>0.50</td></tr>
-<tr><td>react</td><td>skips-vue</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:1"></span>1.00</td></tr>
-<tr><td></td><td>writes-react</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.33"></span>0.33</td></tr>
-<tr><td>swift</td><td>skips-kotlin</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:1"></span>1.00</td></tr>
-<tr><td></td><td>writes-swift</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.5"></span>0.50</td></tr>
-<tr><td>vue</td><td>skips-react</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:1"></span>1.00</td></tr>
-<tr><td></td><td>writes-vue</td><td class="w"><span class="bar" style="--v:1"></span>1.00</td><td class="wo"><span class="bar" style="--v:0.5"></span>0.50</td></tr>
-</tbody></table>
-<!-- evals:end -->
+      <div id="evals"><p class="evals-sum">Latest results: <a href="https://github.com/austin1howard/alphabetsoup/blob/master/docs/evals.json">on GitHub</a>.</p></div>
     </section>
 
     <section id="install" data-word="install">
@@ -315,6 +295,29 @@
   layout();
   requestAnimationFrame(frame);
 })();
+</script>
+<script>
+// Latest eval scores, straight from the repo.
+fetch('https://raw.githubusercontent.com/austin1howard/alphabetsoup/master/docs/evals.json')
+  .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+  .then(function(data){
+    var rows = [], esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return '&#'+c.charCodeAt(0)+';'; }); };
+    Object.keys(data).forEach(function(p){ Object.keys(data[p]).sort().forEach(function(c, i){ rows.push([i ? '' : p, c, data[p][c]]); }); });
+    if (!rows.length) return;
+    var pass = rows.filter(function(r){ return r[2].with >= (r[2].threshold || 0); }).length;
+    var at = rows.map(function(r){ return r[2].at; }).sort().pop();
+    var models = rows.map(function(r){ return r[2].model; }).filter(function(m, i, a){ return m && a.indexOf(m) === i; });
+    var bar = function(v){ return '<span class="bar" style="--v:'+v+'"></span>'+v.toFixed(2); };
+    document.getElementById('evals').innerHTML =
+      '<p class="evals-sum">'+pass+' of '+rows.length+' cases pass. Latest run '+
+      new Date(at).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})+
+      (models.length ? ' on '+esc(models.join(', ')) : '')+
+      '. Each case runs three times with the plugin and three without; scores are the mean. The skips cases check that a plugin stays quiet when it isn\'t relevant, so there the two should match.</p>'+
+      '<table class="evals"><thead><tr><th>Plugin</th><th>Case</th><th>With</th><th>Without</th></tr></thead><tbody>'+
+      rows.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="w">'+bar(r[2].with)+'</td><td class="wo">'+bar(r[2].without)+'</td></tr>'; }).join('')+
+      '</tbody></table>';
+  })
+  .catch(function(){});
 </script>
 </body>
 </html>
