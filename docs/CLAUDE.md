@@ -10,7 +10,7 @@ The public GitHub Pages site. Keep it in sync when plugins are added, renamed, o
 
 ## Files
 
-- `index.html` — the entire site. Self-contained: all CSS/JS inline. Only external load is Google Fonts (`<link>` in `<head>`).
+- `index.html` — the entire site. Self-contained: all CSS/JS inline. External loads: Google Fonts (`<link>` in `<head>`) and `evals.json` from raw.githubusercontent.com (master).
 - `.nojekyll` — empty marker.
 
 ## Content rules
