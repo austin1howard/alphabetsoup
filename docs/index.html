@@ -26,7 +26,7 @@
     --code-bg:#242E3D;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{margin:0;background:var(--table);color:var(--ink);
     font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased}
@@ -36,8 +36,8 @@
   :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
   code,pre,.chip{font-family:"Spline Sans Mono",ui-monospace,monospace}
 
-  .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);
-    gap:clamp(32px,5vw,80px);max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+  .page{--pad:clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);
+    gap:clamp(32px,5vw,80px);max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 
   /* ---- the bowl ---- */
   .table{position:sticky;top:0;height:100vh;display:grid;place-items:center;container-type:inline-size}
@@ -63,7 +63,7 @@
 
   /* ---- text column ---- */
   main{padding:14vh 0 0}
-  h1{font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(44px,6vw,64px);
+  h1{font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(36px,11.5vw,64px);
     line-height:1;letter-spacing:-.01em;margin:0 0 28px}
   h2{font-size:26px;line-height:1.25;margin:0 0 14px}
   p{margin:0 0 16px;max-width:62ch}
@@ -102,14 +102,32 @@
   .evals .bar{display:inline-block;vertical-align:middle;height:8px;width:calc(var(--v)*56px);
     min-width:2px;border-radius:4px;margin-right:8px;background:var(--soft)}
   .evals .w .bar{background:var(--broth)}
-  @media (max-width:520px){.evals .bar{display:none}}
+  @media (max-width:520px){
+    table.evals{font-size:14px}
+    .evals .bar{display:none}
+    .evals td.w,.evals td.wo{width:1%}
+  }
   footer{padding:96px 0 64px;color:var(--soft);font-size:16px}
 
+  /* One column: the bowl sits over the text, and once the header has scrolled
+     past it slices down to a band through its middle and stays pinned, so the
+     words still form while reading. Script sets top, the cut and --band. */
   @media (max-width:1000px){
     .page{grid-template-columns:minmax(0,1fr)}
-    .table{position:relative;height:auto;padding-top:40px}
-    .bowl{--d:min(86vw,380px)}
-    main{padding-top:40px}
+    .table{z-index:1;height:auto;padding-top:clamp(24px,6vw,40px);margin:0 calc(var(--pad)*-1);
+      background:var(--table);clip-path:inset(0 0 var(--cut,-80px) 0)}
+    .table::after{content:"";position:absolute;left:0;right:0;top:var(--edge,100%);height:1px;
+      background:var(--hair);opacity:var(--docked,0)}
+    .bowl{--d:min(86vw,380px,max(240px,62vh));--d:min(86vw,380px,max(240px,62svh))}
+    main{width:100%;max-width:640px;margin:0 auto;padding-top:40px}
+    [id]{scroll-margin-top:calc(var(--band,0px) + 20px)}
+    .plug,dt{-webkit-tap-highlight-color:transparent}
+  }
+  @media (max-width:520px){
+    section{padding-top:56px}
+    #install ol{padding-left:1.1em}
+    pre{font-size:13px;padding:12px 14px}
+    footer{padding:72px 0 48px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -289,10 +307,40 @@
   spots.forEach(function(el){ io.observe(el); });
   document.querySelectorAll('.plug, dt').forEach(function(el){
     el.addEventListener('mouseenter', function(){ spell(el.dataset.word); });
+    el.addEventListener('click', function(){ spell(el.dataset.word); });
   });
 
-  addEventListener('resize', function(){ if (broth.clientWidth !== D) layout(); });
+  // One column: pin a band through the bowl's middle once the header scrolls by.
+  var table = document.querySelector('.table'), bowl = table.firstElementChild;
+  var narrow = matchMedia('(max-width: 1000px)'), C, T, B, band, ticking = false;
+  function measure(){
+    var root = document.documentElement.style;
+    if (!narrow.matches){
+      table.style.top = ''; ['--cut','--edge','--docked'].forEach(function(v){ table.style.removeProperty(v); });
+      root.removeProperty('--band'); return;
+    }
+    var d = bowl.offsetHeight;
+    band = Math.round(Math.max(72, d*.24));
+    C = bowl.offsetTop + d/2;                // bowl centre, from the top of the table
+    T = Math.max(0, C - band/2);             // how far it scrolls before pinning
+    B = Math.max(0, table.offsetHeight - (C + band/2));
+    table.style.top = -T + 'px';
+    table.style.setProperty('--edge', (C + band/2 - 1) + 'px');
+    root.setProperty('--band', band + 'px');
+    dock();
+  }
+  function dock(){
+    ticking = false;
+    if (!narrow.matches || !T) return;
+    var k = Math.min(1, Math.max(0, scrollY / T));
+    table.style.setProperty('--cut', ((B + 80)*k - 80).toFixed(1) + 'px');   // -80: room for the shadow
+    table.style.setProperty('--docked', k === 1 ? 1 : 0);
+  }
+  addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(dock); } }, {passive:true});
+
+  addEventListener('resize', function(){ if (broth.clientWidth !== D) layout(); measure(); });
   layout();
+  measure();
   requestAnimationFrame(frame);
 })();
 </script>
