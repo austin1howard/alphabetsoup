@@ -349,7 +349,7 @@
 </script>
 <script>
 // Latest eval scores, straight from the repo.
-fetch('https://raw.githubusercontent.com/austin1howard/alphabetsoup/master/docs/evals.json')
+fetch('https://raw.githubusercontent.com/austin1howard/alphabetsoup/refs/heads/master/docs/evals.json')
   .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
   .then(function(data){
     var rows = [], esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return '&#'+c.charCodeAt(0)+';'; }); };
