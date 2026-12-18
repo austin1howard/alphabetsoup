@@ -16,7 +16,7 @@ plugins/<name>/skills/conventions/SKILL.md     # Tooling, Libraries, Patterns, A
 plugins/<name>/skills/scaffold/SKILL.md        # init command, deps, which templates, gitignore lines, make check
 plugins/<name>/skills/scaffold/ci.md           # one column per provider in plugins/alphabetsoup/skills/ci/providers/
 plugins/<name>/skills/scaffold/templates/      # Makefile (all standard targets), Dockerfile (+ .dockerignore) if deployable, tool config
-plugins/<name>/evals/writes-<name>/            # positive: natural prompt; skill-fired (arm: both, weight 2) + regex graders for the opinions
+plugins/<name>/evals/writes-<name>/            # positive: natural prompt; skill-fired (with-only indicator, unscored) + regex graders for the opinions
 plugins/<name>/evals/skips-<other>/            # negative: nearby language; tool_used Skill max: 0, arm: both
 tests/templates/<name>/scaffold.sh             # follows the scaffold skill; fixtures so `make check` is green
 ```
