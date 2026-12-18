@@ -24,7 +24,7 @@ plugins/alphabetsoup/                core plugin
   skills/ci/                         provider-agnostic CI (+ providers/<p>/ skeletons)
   skills/walkthrough/                diff | tour | explain
   skills/review/  agents/            independent reviewer + security-reviewer
-plugins/<lang>/                      python go vue react swift
+plugins/<lang>/                      python go vue react swift bash
   skills/conventions/                the "how" for that language
   skills/scaffold/                   init + templates/ + ci.md (toolchain recipe per provider)
 .claude/skills/new-plugin/           maintainer meta-skill (not published)

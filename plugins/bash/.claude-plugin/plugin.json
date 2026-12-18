@@ -1,0 +1,7 @@
+{
+  "name": "bash",
+  "description": "Bash conventions and project scaffold (strict mode, shellcheck, shfmt, colored Nerd Font output).",
+  "author": {
+    "name": "Austin Howard"
+  }
+}

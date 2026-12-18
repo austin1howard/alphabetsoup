@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# {{name}}: <one line on what it does>
+set -euo pipefail
+# shellcheck source=../lib/term.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../lib" && pwd)/term.sh"
+
+usage() {
+  cat <<USAGE
+Usage: {{name}} [-h] <target>...
+USAGE
+}
+
+main() {
+  while getopts h opt; do
+    case $opt in
+      h)
+        usage
+        exit 0
+        ;;
+      *)
+        usage >&2
+        exit 2
+        ;;
+    esac
+  done
+  shift $((OPTIND - 1))
+  [[ $# -gt 0 ]] || {
+    usage >&2
+    exit 2
+  }
+
+  section "{{name}}"
+  local t
+  for t in "$@"; do
+    printf '%s%-24s%s ' "$CYAN" "$t" "$RST"
+    ok "found"
+  done
+}
+
+main "$@"

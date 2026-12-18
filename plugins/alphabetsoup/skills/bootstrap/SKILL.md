@@ -29,6 +29,7 @@ One `<lang>@alphabetsoup` per stack from step 2. If a `<lang>:scaffold` skill is
 | `package.json` with `vue` | vue |
 | `package.json` with `react` | react |
 | `*.xcodeproj` / `Package.swift` | swift |
+| only `*.sh` / `bin/` scripts | bash (with other stacks: `scripts/`, no scaffold) |
 
 New repo (no code) → AskUserQuestion: project name, stacks, Postgres yes/no, CI provider (default from `git remote`).
 Existing repo → go to step 6.

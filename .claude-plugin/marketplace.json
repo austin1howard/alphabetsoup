@@ -14,6 +14,7 @@
     { "name": "go", "source": "./plugins/go", "description": "Go conventions and scaffold." },
     { "name": "vue", "source": "./plugins/vue", "description": "Vue 3 conventions and scaffold." },
     { "name": "react", "source": "./plugins/react", "description": "React conventions and scaffold." },
-    { "name": "swift", "source": "./plugins/swift", "description": "Swift (iOS/macOS) conventions and scaffold." }
+    { "name": "swift", "source": "./plugins/swift", "description": "Swift (iOS/macOS) conventions and scaffold." },
+    { "name": "bash", "source": "./plugins/bash", "description": "Bash conventions and scaffold." }
   ]
 }

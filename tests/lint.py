@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGINS = ROOT / "plugins"
 CORE = "alphabetsoup"
 STANDARD_TARGETS = {"help", "setup", "fmt", "lint", "typecheck", "test", "check", "build", "clean"}
-NO_DOCKER = {"swift"}
+NO_DOCKER = {"swift", "bash"}
 errors: list[str] = []
 
 

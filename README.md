@@ -48,6 +48,7 @@ Bootstrap detects (or asks for) your stack, enables the language plugins, and sc
 | `vue` | Vue 3 + TS · `<script setup>` · Pinia · Vitest · oxfmt |
 | `react` | TS · Zustand · React Query · React Router · Vitest + Testing Library |
 | `swift` | SwiftUI · Swift 6 strict concurrency · GRDB · Swift Testing |
+| `bash` | strict mode · shellcheck + shfmt · TTY-aware color + Nerd Font icons · Python past ~150 lines |
 
 Each language plugin has two skills: `<lang>:conventions` (loaded whenever Claude writes that language) and `<lang>:scaffold` (init, Makefile, Dockerfile, CI recipe).
 
