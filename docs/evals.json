@@ -1,0 +1,158 @@
+{
+  "alphabetsoup": {
+    "ci-github": {
+      "at": "2026-11-27T06:53:31.601Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.1
+    },
+    "skips-trivia": {
+      "at": "2026-11-27T06:53:31.601Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "specs-new-feature": {
+      "at": "2026-11-27T06:53:31.601Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.71
+    },
+    "standards-add-command": {
+      "at": "2026-11-27T06:53:31.601Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.25
+    },
+    "testing-bugfix-regression": {
+      "at": "2026-11-27T06:53:31.601Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.44
+    },
+    "walkthrough-explain-error": {
+      "at": "2026-11-27T06:53:31.601Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.47
+    }
+  },
+  "go": {
+    "skips-python": {
+      "at": "2026-11-27T06:55:33.352Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "writes-go": {
+      "at": "2026-11-27T06:55:33.352Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 0.67,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 0.92,
+      "without": 0.46
+    }
+  },
+  "python": {
+    "skips-go": {
+      "at": "2026-11-27T06:56:14.899Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "writes-python": {
+      "at": "2026-11-27T06:56:14.899Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.5
+    }
+  },
+  "react": {
+    "skips-vue": {
+      "at": "2026-11-27T06:57:10.806Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "writes-react": {
+      "at": "2026-11-27T06:57:10.806Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.33
+    }
+  },
+  "swift": {
+    "skips-kotlin": {
+      "at": "2026-11-27T06:57:41.392Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "writes-swift": {
+      "at": "2026-11-27T06:57:41.392Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.5
+    }
+  },
+  "vue": {
+    "skips-react": {
+      "at": "2026-11-27T06:57:22.531Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "writes-vue": {
+      "at": "2026-11-27T06:57:22.531Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.5
+    }
+  }
+}
