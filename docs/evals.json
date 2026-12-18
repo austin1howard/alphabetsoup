@@ -1,16 +1,16 @@
 {
   "alphabetsoup": {
     "ci-github": {
-      "at": "2026-11-27T06:53:31.601Z",
+      "at": "2026-12-18T01:48:00.684Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.1
+      "without": 0.12
     },
     "skips-trivia": {
-      "at": "2026-11-27T06:53:31.601Z",
+      "at": "2026-12-18T01:48:00.684Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
@@ -19,45 +19,65 @@
       "without": 1
     },
     "specs-new-feature": {
-      "at": "2026-11-27T06:53:31.601Z",
+      "at": "2026-12-18T01:48:00.684Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.71
+      "without": 1
     },
     "standards-add-command": {
-      "at": "2026-11-27T06:53:31.601Z",
+      "at": "2026-12-18T01:48:00.684Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.25
+      "without": 0.67
     },
     "testing-bugfix-regression": {
-      "at": "2026-11-27T06:53:31.601Z",
+      "at": "2026-12-18T01:48:00.684Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.44
+      "without": 0.5
     },
     "walkthrough-explain-error": {
-      "at": "2026-11-27T06:53:31.601Z",
+      "at": "2026-12-18T01:48:00.684Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.47
+      "without": 0.78
+    }
+  },
+  "bash": {
+    "skips-powershell": {
+      "at": "2026-12-18T01:49:52.524Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 1
+    },
+    "writes-bash": {
+      "at": "2026-12-18T01:49:52.524Z",
+      "model": "claude-sonnet-5-5",
+      "passRate": 1,
+      "runs": 3,
+      "threshold": 0.8,
+      "with": 1,
+      "without": 0.2
     }
   },
   "go": {
     "skips-python": {
-      "at": "2026-11-27T06:55:33.352Z",
+      "at": "2026-12-18T01:50:33.114Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
@@ -66,18 +86,18 @@
       "without": 1
     },
     "writes-go": {
-      "at": "2026-11-27T06:55:33.352Z",
+      "at": "2026-12-18T01:50:33.114Z",
       "model": "claude-sonnet-5-5",
-      "passRate": 0.67,
+      "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
-      "with": 0.92,
-      "without": 0.46
+      "with": 1,
+      "without": 0.61
     }
   },
   "python": {
     "skips-go": {
-      "at": "2026-11-27T06:56:14.899Z",
+      "at": "2026-12-18T01:51:13.107Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
@@ -86,18 +106,18 @@
       "without": 1
     },
     "writes-python": {
-      "at": "2026-11-27T06:56:14.899Z",
+      "at": "2026-12-18T01:51:13.107Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.5
+      "without": 1
     }
   },
   "react": {
     "skips-vue": {
-      "at": "2026-11-27T06:57:10.806Z",
+      "at": "2026-12-18T01:51:35.604Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
@@ -106,18 +126,18 @@
       "without": 1
     },
     "writes-react": {
-      "at": "2026-11-27T06:57:10.806Z",
+      "at": "2026-12-18T01:51:35.604Z",
       "model": "claude-sonnet-5-5",
-      "passRate": 1,
+      "passRate": 0.67,
       "runs": 3,
       "threshold": 0.8,
-      "with": 1,
-      "without": 0.33
+      "with": 0.92,
+      "without": 0.5
     }
   },
   "swift": {
     "skips-kotlin": {
-      "at": "2026-11-27T06:57:41.392Z",
+      "at": "2026-12-18T01:51:47.318Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
@@ -126,18 +146,18 @@
       "without": 1
     },
     "writes-swift": {
-      "at": "2026-11-27T06:57:41.392Z",
+      "at": "2026-12-18T01:51:47.318Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.5
+      "without": 0.83
     }
   },
   "vue": {
     "skips-react": {
-      "at": "2026-11-27T06:57:22.531Z",
+      "at": "2026-12-18T01:52:09.269Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
@@ -146,13 +166,13 @@
       "without": 1
     },
     "writes-vue": {
-      "at": "2026-11-27T06:57:22.531Z",
+      "at": "2026-12-18T01:52:09.269Z",
       "model": "claude-sonnet-5-5",
       "passRate": 1,
       "runs": 3,
       "threshold": 0.8,
       "with": 1,
-      "without": 0.5
+      "without": 0.75
     }
   }
 }
